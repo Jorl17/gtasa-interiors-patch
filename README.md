@@ -12,8 +12,8 @@ This is one part of [my custom GTA San Andreas mod set](https://github.com/Jorl1
 - [Enterable Hidden Interiors Repatched](https://libertycity.net/files/gta-san-andreas/222241-enterable-hidden-interiors-repatched.html) 4.0.
 - [RoSA Project Evolved](https://www.patreon.com/jessica_natalia), December 2026.
 - [SA-TrafficEnhanced](https://www.nexusmods.com/gtasanandreas/mods/3115) 1.0.8.
-- [Proper Fixes](https://www.mixmods.com.br/2026/06/sa-proper-fixes/) 2.1.1, the version for RoSA Evolved. The script reads the file `gta_int.img` in its folder.
-- Python 3 with NumPy.
+- [Proper Fixes](https://www.mixmods.com.br/2026/06/sa-proper-fixes/) 2.1.1, the version for [RoSA Evolved](https://www.patreon.com/jessica_natalia). The script reads the file `gta_int.img` in its folder.
+- [Python 3](https://www.python.org) with [NumPy](https://github.com/numpy/numpy).
 
 The script finds the mods by the names of their folders in `modloader`: `Enterable Hidden Interiors Repatched`, `RoSA Project Evolved`, `SA-TrafficEnhanced` and `Proper Fixes`.
 
@@ -24,7 +24,7 @@ The patch is built from the files of your own mods. Those files belong to their 
 1. Install everything under "What you need", and download this repository.
 2. Run this command in the folder of this repository:
 
-       python -I build.py <unpacked archive of Open San Andreas> <game folder> <new empty folder>
+       python -I build.py <unpacked archive of [Open San Andreas](https://libertycity.net/files/gta-san-andreas/97979-open-san-andreas-interiors-in-the-style.html)> <game folder> <new empty folder>
 
 3. Close the game and move the new folder into `modloader`, for example as `modloader/Interiors Patch`.
 4. Start the game.
@@ -37,12 +37,12 @@ I normally install my whole game with [App Recipes](https://github.com/Jorl17/ap
 
 `build.py` writes four things:
 
-- **Doors.** Some doors of Enterable Hidden Interiors lead into rooms that Open San Andreas has put into their buildings. We write a file `OSAAddon.ini` that moves these doors under the ground. Open San Andreas does the same with the doors of the original game.
-- **Collision.** Both interior mods change `int_la_2.col`. We use the version of Open San Andreas, because it replaces Sweet's house, and the other mod changes only that house in this file.
-- **Footpaths.** Open San Andreas and SA-TrafficEnhanced both change `nodes22.dat`. We put the points that Open San Andreas moves into the file of SA-TrafficEnhanced.
-- **Textures.** We keep the textures of RoSA and add those that Open San Andreas adds or draws again. Small differences come only from compressing the same picture twice, so we ignore them.
+- **Doors.** Some doors of [Enterable Hidden Interiors](https://libertycity.net/files/gta-san-andreas/222241-enterable-hidden-interiors-repatched.html) lead into rooms that [Open San Andreas](https://libertycity.net/files/gta-san-andreas/97979-open-san-andreas-interiors-in-the-style.html) has put into their buildings. We write a file `OSAAddon.ini` that moves these doors under the ground. [Open San Andreas](https://libertycity.net/files/gta-san-andreas/97979-open-san-andreas-interiors-in-the-style.html) does the same with the doors of the original game.
+- **Collision.** Both interior mods change `int_la_2.col`. We use the version of [Open San Andreas](https://libertycity.net/files/gta-san-andreas/97979-open-san-andreas-interiors-in-the-style.html), because it replaces Sweet's house, and the other mod changes only that house in this file.
+- **Footpaths.** [Open San Andreas](https://libertycity.net/files/gta-san-andreas/97979-open-san-andreas-interiors-in-the-style.html) and [SA-TrafficEnhanced](https://www.nexusmods.com/gtasanandreas/mods/3115) both change `nodes22.dat`. We put the points that [Open San Andreas](https://libertycity.net/files/gta-san-andreas/97979-open-san-andreas-interiors-in-the-style.html) moves into the file of [SA-TrafficEnhanced](https://www.nexusmods.com/gtasanandreas/mods/3115).
+- **Textures.** We keep the textures of [RoSA](https://www.patreon.com/jessica_natalia) and add those that [Open San Andreas](https://libertycity.net/files/gta-san-andreas/97979-open-san-andreas-interiors-in-the-style.html) adds or draws again. Small differences come only from compressing the same picture twice, so we ignore them.
 
-`osa_files.py` reads the packed files of Open San Andreas, `textures.py` reads texture archives, and `compare.py` compares two pictures.
+`osa_files.py` reads the packed files of [Open San Andreas](https://libertycity.net/files/gta-san-andreas/97979-open-san-andreas-interiors-in-the-style.html), `textures.py` reads texture archives, and `compare.py` compares two pictures.
 
 ## Tests
 
