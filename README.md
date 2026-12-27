@@ -1,42 +1,53 @@
 # Interiors Patch
 
-Lets [Open San Andreas](https://libertycity.net/files/gta-san-andreas/97979-open-san-andreas-interiors-in-the-style.html), [Enterable Hidden Interiors Repatched](https://libertycity.net/files/gta-san-andreas/222241-enterable-hidden-interiors-repatched.html), [RoSA Evolved](https://www.patreon.com/jessica_natalia) and [SA-TrafficEnhanced](https://www.nexusmods.com/gtasanandreas/mods/3115) work together.
+Lets you use four large mods together: [Open San Andreas](https://libertycity.net/files/gta-san-andreas/97979-open-san-andreas-interiors-in-the-style.html), [Enterable Hidden Interiors Repatched](https://libertycity.net/files/gta-san-andreas/222241-enterable-hidden-interiors-repatched.html), [RoSA Evolved](https://www.patreon.com/jessica_natalia) and [SA-TrafficEnhanced](https://www.nexusmods.com/gtasanandreas/mods/3115). These mods change some of the same files, so without the patch a part of their changes is lost. Some doors would also still lead to a separate interior, although the same room is now inside the building.
 
-A script that builds a mod folder for GTA San Andreas. It is part of [my custom GTA San Andreas mod set](https://github.com/Jorl17/gtasa-mods), the way in which I play the game. That repository lists all the parts.
+This is one part of [my custom GTA San Andreas mod set](https://github.com/Jorl17/gtasa-mods), the way in which I play the game.
 
 ## What you need
 
-- GTA San Andreas **1.0 US** (`gta_sa.exe`). Other versions have other addresses, and Steam and Rockstar copies must be downgraded first.
-- [Mod Loader](https://github.com/thelink2012/modloader) and an [ASI loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader).
-- [Open San Andreas (OSA)](https://libertycity.net/files/gta-san-andreas/97979-open-san-andreas-interiors-in-the-style.html) 1.0.8.2, the build of 22 December 2026.
+- GTA San Andreas **1.0 US** (`gta_sa.exe`). If you have the Steam or the Rockstar version, downgrade it to 1.0 US first.
+- [Mod Loader](https://github.com/thelink2012/modloader).
+- [Open San Andreas](https://libertycity.net/files/gta-san-andreas/97979-open-san-andreas-interiors-in-the-style.html) 1.0.8.2, the build of 22 December 2026. Keep the unpacked archive, because the script reads it.
 - [Enterable Hidden Interiors Repatched](https://libertycity.net/files/gta-san-andreas/222241-enterable-hidden-interiors-repatched.html) 4.0.
 - [RoSA Project Evolved](https://www.patreon.com/jessica_natalia), December 2026.
 - [SA-TrafficEnhanced](https://www.nexusmods.com/gtasanandreas/mods/3115) 1.0.8.
-- Python 3 with Pillow.
+- Proper Fixes. The script reads the file `gta_int.img` in its folder.
+- Python 3 with NumPy.
+
+The script finds the mods by the names of their folders in `modloader`: `Enterable Hidden Interiors Repatched`, `RoSA Project Evolved`, `SA-TrafficEnhanced` and `Proper Fixes`.
 
 ## Install
 
-1. Install everything under "What you need".
-2. Run `build.py` as described under "Build". It writes a mod folder.
-3. Put that folder into `modloader`.
-4. Start the game. To remove it, delete the folder again.
+The patch is built from the files of your own mods. Those files belong to their authors, so there is no finished patch here.
 
-I install my own setup with [App Recipes](https://github.com/Jorl17/app-recipes), my personal tool that puts a whole modded game together from a recipe. You do not need it for this add-on.
+1. Install everything under "What you need", and download this repository.
+2. Run this command in the folder of this repository:
+
+       python -I build.py <unpacked archive of Open San Andreas> <game folder> <new empty folder>
+
+3. Close the game and move the new folder into `modloader`, for example as `modloader/Interiors Patch`.
+4. Start the game.
+
+Build the patch again after you update one of the mods. To remove it, delete its folder. None of the other mods is changed.
+
+I normally install my whole game with [App Recipes](https://github.com/Jorl17/app-recipes), my personal installer. You do not need it here.
 
 ## How it works
 
-Build the App Recipes Interiors Patch, a Mod Loader folder that lets Open
-San Andreas (OSA), Enterable Hidden Interiors Repatched (EHI), RoSA Evolved
-and SA-TrafficEnhanced work together. None of those mods is changed.
+`build.py` writes four things:
 
-    python -I build.py <unpacked OSA archive> <game folder> <output folder>
+- **Doors.** Some doors of Enterable Hidden Interiors lead into rooms that Open San Andreas has put into their buildings. We write a file `OSAAddon.ini` that moves these doors under the ground. Open San Andreas does the same with the doors of the original game.
+- **Collision.** Both interior mods change `int_la_2.col`. We use the version of Open San Andreas, because it replaces Sweet's house, and the other mod changes only that house in this file.
+- **Footpaths.** Open San Andreas and SA-TrafficEnhanced both change `nodes22.dat`. We put the points that Open San Andreas moves into the file of SA-TrafficEnhanced.
+- **Textures.** We keep the textures of RoSA and add those that Open San Andreas adds or draws again. Small differences come only from compressing the same picture twice, so we ignore them.
 
-Run it again after updating any of these mods.
+`osa_files.py` reads the packed files of Open San Andreas, `textures.py` reads texture archives, and `compare.py` compares two pictures.
 
-## Build
+## Tests
 
-See the comment at the top of `build.py`.
+There is no separate test. `build.py` stops when a file is not as we expect, for example after an update of one of the mods, and prints what it wrote.
 
 ## Licence
 
-GNU General Public License, version 3, see [LICENSE](LICENSE). GTA San Andreas belongs to Rockstar Games, and the other mods to their authors. This project has no connection to them.
+GNU General Public License, version 3, see [LICENSE](LICENSE). GTA San Andreas belongs to Rockstar Games, and the other mods belong to their authors. This project has no connection to them.
