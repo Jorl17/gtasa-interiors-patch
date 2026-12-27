@@ -12,7 +12,7 @@ This is one part of [my custom GTA San Andreas mod set](https://github.com/Jorl1
 - [Enterable Hidden Interiors Repatched](https://libertycity.net/files/gta-san-andreas/222241-enterable-hidden-interiors-repatched.html) 4.0.
 - [RoSA Project Evolved](https://www.patreon.com/jessica_natalia), December 2026.
 - [SA-TrafficEnhanced](https://www.nexusmods.com/gtasanandreas/mods/3115) 1.0.8.
-- Proper Fixes. The script reads the file `gta_int.img` in its folder.
+- [Proper Fixes](https://www.mixmods.com.br/2026/06/sa-proper-fixes/) 2.1.1, the version for RoSA Evolved. The script reads the file `gta_int.img` in its folder.
 - Python 3 with NumPy.
 
 The script finds the mods by the names of their folders in `modloader`: `Enterable Hidden Interiors Repatched`, `RoSA Project Evolved`, `SA-TrafficEnhanced` and `Proper Fixes`.
