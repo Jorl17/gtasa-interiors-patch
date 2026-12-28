@@ -29,7 +29,7 @@ The patch is built from the files of your own mods. Those files belong to their 
 3. Close the game and move the new folder into `modloader`, for example as `modloader/Interiors Patch`.
 4. Start the game.
 
-Build the patch again after you update one of the mods. To remove it, delete its folder. None of the other mods is changed.
+Build the patch again after you update one of the mods. To remove it, delete the folder. None of the other mods is changed.
 
 I normally install my whole game with [App Recipes](https://github.com/Jorl17/app-recipes), my personal installer. You do not need it here.
 
@@ -38,7 +38,7 @@ I normally install my whole game with [App Recipes](https://github.com/Jorl17/ap
 `build.py` writes four things:
 
 - **Doors.** Some doors of [Enterable Hidden Interiors](https://libertycity.net/files/gta-san-andreas/222241-enterable-hidden-interiors-repatched.html) lead into rooms that [Open San Andreas](https://libertycity.net/files/gta-san-andreas/97979-open-san-andreas-interiors-in-the-style.html) has put into their buildings. We write a file `OSAAddon.ini` that moves these doors under the ground. [Open San Andreas](https://libertycity.net/files/gta-san-andreas/97979-open-san-andreas-interiors-in-the-style.html) does the same with the doors of the original game.
-- **Collision.** Both interior mods change `int_la_2.col`. We use the version of [Open San Andreas](https://libertycity.net/files/gta-san-andreas/97979-open-san-andreas-interiors-in-the-style.html), because it replaces Sweet's house, and the other mod changes only that house in this file.
+- **Collision.** Both interior mods change `int_la_2.col`. We use the version of [Open San Andreas](https://libertycity.net/files/gta-san-andreas/97979-open-san-andreas-interiors-in-the-style.html), because the house of Sweet is replaced there, and that house is the only change of the other mod in this file.
 - **Footpaths.** [Open San Andreas](https://libertycity.net/files/gta-san-andreas/97979-open-san-andreas-interiors-in-the-style.html) and [SA-TrafficEnhanced](https://www.nexusmods.com/gtasanandreas/mods/3115) both change `nodes22.dat`. We put the points that [Open San Andreas](https://libertycity.net/files/gta-san-andreas/97979-open-san-andreas-interiors-in-the-style.html) moves into the file of [SA-TrafficEnhanced](https://www.nexusmods.com/gtasanandreas/mods/3115).
 - **Textures.** We keep the textures of [RoSA](https://www.patreon.com/jessica_natalia) and add those that [Open San Andreas](https://libertycity.net/files/gta-san-andreas/97979-open-san-andreas-interiors-in-the-style.html) adds or draws again. Small differences come only from compressing the same picture twice, so we ignore them.
 
